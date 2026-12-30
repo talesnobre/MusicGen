@@ -2,11 +2,14 @@
 
 Experimentos com os modelos **MusicGen** (Meta AI / AudioCraft) para geração musical a partir de texto (**Text-to-Music — TTM**) e condicionamento por melodia (**Melody-to-Music — MTTM**), comparando as variantes `musicgen-small`, `musicgen-large` e `musicgen-melody`.
 
-## Experimentos Realizados
+## Conteúdo do Repositório
 
-- **Text-to-Music (`results/small/` e `results/large/`):** comparação qualitativa e quantitativa entre os modelos `small` e `large` gerando estilos variados (Bossa Nova, Brazil, Funk, Indie, Metal, Reggae e Samba).
-- **Melody Conditioning (`results/melody/`):** transferência de estilo musical (*Pop*, *Rap* e *Rock*) preservando melodias clássicas de referência (`results/melody/original/`: Bach, Beethoven, Mozart, Darth Vader's Theme e Flamengo).
-- **Avaliação (`data/TTM.csv` e `data/MTTM.csv`):** métricas e resultados coletados nos experimentos (baseados em **FAD** e **CLAP**).
+- **Amostras Text-to-Music (`results/small/` e `results/large/`):** comparação qualitativa entre `musicgen-small` e `musicgen-large` em estilos variados (Bossa Nova, Brazil, Funk, Indie, Metal, Reggae e Samba).
+- **Amostras Melody Conditioning (`results/melody/`):** transferência de estilo musical (*Pop*, *Rap* e *Rock*) a partir de melodias de referência (`results/melody/original/`: Bach, Beethoven, Mozart, Darth Vader's Theme e Flamengo).
+- **Prompts e Traduções (`data/TTM.csv` e `data/MTTM.csv`):** tabelas com as colunas `Tag`, `Prompt` e `Tradução` utilizadas nos experimentos de geração.
+- **Notebooks:**
+  - `MusicGen_test.ipynb`: notebook exploratório com Hugging Face `transformers` (`facebook/musicgen-small`) cobrindo geração incondicional, text-to-music e continuação de áudio.
+  - `MusicGen_long_colab.ipynb`: launcher rápido para subir a interface web do AudioCraft no Google Colab com GPU.
 
 ## Referências Técnicas
 
@@ -15,8 +18,6 @@ Experimentos com os modelos **MusicGen** (Meta AI / AudioCraft) para geração m
 - **CLAP:** Wu et al., *Large-Scale Contrastive Language-Audio Pretraining with Feature Fusion and Keyword-to-Caption Augmentation* — [arXiv:2211.06687](https://arxiv.org/abs/2211.06687)
 
 ## Como Executar
-
-### Localmente (Python 3.10+ / GPU recomendada)
 
 ```bash
 git clone https://github.com/talesnobre/MusicGen.git
@@ -28,27 +29,6 @@ python -m venv .venv
 
 pip install -r requirements.txt
 jupyter notebook MusicGen_test.ipynb
-```
-
-### Google Colab (Gradio WebUI)
-
-Abra `MusicGen_long_colab.ipynb` no Google Colab com acelerador **GPU (T4 ou superior)** para subir rapidamente a interface web do AudioCraft.
-
-## Estrutura do Repositório
-
-```text
-MusicGen/
-├── MusicGen_test.ipynb          # Notebook principal de testes com Transformers / MusicGen
-├── MusicGen_long_colab.ipynb    # Launcher rápido do AudioCraft WebUI no Google Colab
-├── data/
-│   ├── TTM.csv                  # Resultados dos testes Text-to-Music
-│   └── MTTM.csv                 # Resultados dos testes Melody-to-Music
-├── results/
-│   ├── small/                   # Amostras geradas com musicgen-small
-│   ├── large/                   # Amostras geradas com musicgen-large
-│   └── melody/                  # Áudios originais + remixes Pop, Rap e Rock
-├── requirements.txt
-└── LICENSE
 ```
 
 ## Licença
